@@ -1255,6 +1255,61 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
 #sheetpad .dtools button:hover, #sheetpad .dtools button.on { background: var(--accent-bg); color: var(--accent-ink); }
 #sheetpad .dtools button.danger, #sheetpad .dtools button.danger svg { color: var(--string); }
 #sheetpad .dtools .sep { width: 1px; height: 26px; background: var(--line); margin: 0 4px; flex-shrink: 0; }
+/* (0.10.0) Spreadsheet tick boxes, links and formats (in a note, on a card, in the editor) */
+.sheettable td.tk, .sheettable th.tk { width: 1.7em; text-align: center; }
+.sheettable .sck { display: inline-block; position: relative; width: 1.05em; height: 1.05em; vertical-align: -0.16em; border: 2px solid var(--soft); border-radius: 4px; cursor: pointer; }
+.sheettable .sck.on { background: var(--accent); border-color: var(--accent); }
+.sheettable .sck.on::after { content: ''; position: absolute; left: 0.27em; top: 0.05em; width: 0.26em; height: 0.52em; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.sheettable tr.done td:not(.tk) { color: var(--soft); text-decoration: line-through; }
+.sheettable .slink { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+.pcard .psheet .sheettable .sck { border-color: var(--paper-soft); }
+/* (on a card the numbers and tick boxes always fit; long text gets …, and the table never runs off the card) */
+.pcard .psheet .sheettable td:not(.n):not(.tk), .pcard .psheet .sheettable th:not(.n):not(.tk) { max-width: 0; }
+.pcard .psheet .sheettable td.n, .pcard .psheet .sheettable th.n, .pcard .psheet .sheettable td.tk, .pcard .psheet .sheettable th.tk { width: 1%; max-width: none; }
+.pcard .psheet .sheettable .slink { color: inherit; }
+.pcard .psheet .sheettable tr.done td:not(.tk) { color: var(--paper-soft); }
+.sheettable .sb, #sheetpad .sgrid input.sb { font-weight: 700; }
+.sheettable .si, #sheetpad .sgrid input.si { font-style: italic; }
+.sheettable .ss, #sheetpad .sgrid input.ss { text-decoration: line-through; }
+.sheettable .sal, #sheetpad .sgrid input.sal { text-align: left; }
+.sheettable .sac, #sheetpad .sgrid input.sac { text-align: center; }
+.sheettable .sar, #sheetpad .sgrid input.sar { text-align: right; }
+.sheettable .sfy, #sheetpad .sgrid td.sfy, #sheetpad .sw.sfy { background: color-mix(in srgb, #F2C230 32%, transparent); }
+.sheettable .sfg, #sheetpad .sgrid td.sfg, #sheetpad .sw.sfg { background: color-mix(in srgb, #3DAA5C 28%, transparent); }
+.sheettable .sfr, #sheetpad .sgrid td.sfr, #sheetpad .sw.sfr { background: color-mix(in srgb, #E0533D 26%, transparent); }
+.sheettable .sfb, #sheetpad .sgrid td.sfb, #sheetpad .sw.sfb { background: color-mix(in srgb, #3D7FE0 26%, transparent); }
+.sheettable .sfp, #sheetpad .sgrid td.sfp, #sheetpad .sw.sfp { background: color-mix(in srgb, #9A5CE0 26%, transparent); }
+.sheettable .sfo, #sheetpad .sgrid td.sfo, #sheetpad .sw.sfo { background: color-mix(in srgb, #F08A24 30%, transparent); }
+#sheetpad .sgrid td.tk { text-align: center; }
+#sheetpad .sgrid input[type=checkbox] { display: block; width: 1.25rem; height: 1.25rem; margin: 0.45rem auto; padding: 0; accent-color: var(--accent); cursor: pointer; box-shadow: none; }
+#sheetpad .sgrid input[type=checkbox].sel, #sheetpad .sgrid input[type=checkbox]:focus { outline: 2px solid var(--accent); outline-offset: 3px; box-shadow: none; }
+#sheetpad .sgrid tr.done input:not([type=checkbox]):not(:focus) { color: var(--soft); text-decoration: line-through; }
+#sheetpad .sgrid input.haslink:not(:focus) { color: var(--accent-ink); text-decoration: underline; }
+#sheetpad .sopen { flex-shrink: 0; padding: 0.35rem 0.6rem; border-radius: 8px; background: var(--accent-bg); color: var(--accent-ink); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+#sheetpad .soffer { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.45rem 0.8rem; background: var(--accent-bg); color: var(--accent-ink); font-size: 0.88rem; border-bottom: 1px solid var(--line); }
+#sheetpad .soffer span { flex: 1; min-width: 12rem; }
+#sheetpad .soffer button { padding: 0.35rem 0.8rem; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; }
+#sheetpad .sfmt { display: grid; gap: 4px; padding: 0.4rem 0.5rem; border-top: 1px solid var(--line); background: var(--card); }
+#sheetpad .sfrow { display: flex; align-items: center; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+#sheetpad .sfrow button { flex-shrink: 0; min-width: 2.2rem; height: 2.1rem; padding: 0 0.45rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 0.95rem; }
+#sheetpad .sfrow button.on { border-color: var(--accent); background: var(--accent-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent); }
+#sheetpad .sfrow .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; flex-shrink: 0; }
+#sheetpad .sfrow .sw { min-width: 2.1rem; color: var(--soft); }
+#sheetpad .sfcol { display: flex; align-items: center; gap: 0.35rem; margin-left: auto; padding-left: 0.5rem; flex-shrink: 0; font-size: 0.85rem; color: var(--soft); white-space: nowrap; }
+#sheetpad .spick { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; background: var(--bg); padding-top: env(safe-area-inset-top); }
+#sheetpad .spick[hidden] { display: none; }
+#sheetpad .spick header { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--line); }
+#sheetpad .spick header h3 { flex: 1; margin: 0; font-size: 1rem; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sheetpad .spick header button { padding: 0.45rem 0.7rem; border-radius: 9px; color: var(--accent-ink); font-weight: 600; }
+#sheetpad .spbody { flex: 1; min-height: 0; overflow: auto; padding: 0.6rem 0.8rem calc(0.8rem + env(safe-area-inset-bottom)); }
+#sheetpad .sphint { margin: 0 0 0.6rem; color: var(--soft); font-size: 0.86rem; }
+#sheetpad .splist { display: grid; gap: 6px; }
+#sheetpad .splist button { display: grid; text-align: left; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-weight: 600; }
+#sheetpad .splist button small { color: var(--soft); font-weight: 400; font-size: 0.8rem; }
+#sheetpad .spgridwrap { overflow: auto; }
+#sheetpad .spgrid td button { display: block; width: 100%; min-width: 5.5rem; padding: 0.4rem 0.5rem; text-align: left; font-size: 0.95rem; white-space: nowrap; }
+#sheetpad .spgrid td button.n { text-align: right; }
+#sheetpad .spgrid td button:hover, #sheetpad .spgrid td button:focus { background: var(--accent-bg); color: var(--accent-ink); }
 
 /* The export sheet. */
 .exportsheet .egroup { margin: 0 0 0.9rem; }

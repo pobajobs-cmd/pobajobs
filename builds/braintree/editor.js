@@ -10,7 +10,7 @@
 
 import { parseYouTube, clipOf, writeClip, clipFaceHTML, iframeHTML, isVideoId } from './media.js';
 import { cleanDrawing, drawingSVG } from './draw.js';
-import { cleanSheet, sheetTableHTML } from './sheet.js';
+import { cleanSheet, sheetTableHTML, toggleTick } from './sheet.js';
 import { docInfo, linkInfo, docTileHTML, linkTileHTML, writeDoc, writeLink } from './attach.js';
 
 const ALLOWED = {
@@ -325,11 +325,25 @@ export function createEditor(host, { onChange, resolveFile, addPhoto, onError, o
     if (!div.classList.contains('playing')) { div.replaceChildren(); hydrate(); }
     changed();
   }
+  // (0.10.0) A spreadsheet, drawing, clip or link opened over the note: the note isn't reloaded
+  // under it while it's open (the app checks busy), and if it was anyway, the change goes to the
+  // same block in the note as it is now. (It used to go to the old copy and was lost: a sync
+  // landing while a spreadsheet was open, often on the second edit, lost that edit.)
+  let busy = 0;
+  async function over(div, attr, ask) {
+    const idx = [...body.querySelectorAll(`div[${attr}]`)].indexOf(div);
+    busy++;
+    let res;
+    try { res = await ask(); } finally { busy--; }
+    let el = body.contains(div) ? div : idx >= 0 ? body.querySelectorAll(`div[${attr}]`)[idx] || null : null;
+    if (!el && res && res !== 'remove') { el = document.createElement('div'); body.append(el); }
+    return [res, el];
+  }
   async function editClip(div) {
-    const res = onClip && await onClip(clipOf(div));
-    if (!res) return;
-    if (res === 'remove') div.remove();
-    else { writeClip(div, res); div.classList.remove('playing'); div.replaceChildren(); hydrate(); }
+    const [res, el] = await over(div, 'data-yt', () => onClip && onClip(clipOf(div)));
+    if (!res || !el) return;
+    if (res === 'remove') el.remove();
+    else { writeClip(el, res); el.classList.remove('playing'); el.replaceChildren(); hydrate(); }
     changed(); flush();
   }
 
@@ -342,15 +356,19 @@ export function createEditor(host, { onChange, resolveFile, addPhoto, onError, o
     flush();
   }
   async function editDrawing(div) {
-    const dr = onDraw && await onDraw(cleanDrawing(div.getAttribute('data-draw')));
-    if (!dr) return;
-    if (dr === 'remove' || !dr.s.length) div.remove();
-    else { div.setAttribute('data-draw', JSON.stringify(dr)); div.replaceChildren(); hydrate(); }
+    const [dr, el] = await over(div, 'data-draw', () => onDraw && onDraw(cleanDrawing(div.getAttribute('data-draw'))));
+    if (!dr || !el) return;
+    if (dr === 'remove' || !dr.s.length) el.remove();
+    else { el.setAttribute('data-draw', JSON.stringify(dr)); el.replaceChildren(); hydrate(); }
     changed(); flush();
   }
 
+  // The note's checklist lines (offered when making a spreadsheet: it can start from them).
+  const checklistOf = () => [...body.querySelectorAll('ul.checklist > li')].map(li => ({ done: li.getAttribute('data-checked') === 'true', text: li.textContent.trim() })).filter(x => x.text);
   async function addSheet() {
-    const sh = onSheet && await onSheet(null);
+    busy++;
+    let sh;
+    try { sh = onSheet && await onSheet(null, { checklist: checklistOf() }); } finally { busy--; }
     if (!sh || sh === 'remove') return;
     const div = document.createElement('div');
     div.setAttribute('data-sheet', JSON.stringify(sh));
@@ -358,10 +376,10 @@ export function createEditor(host, { onChange, resolveFile, addPhoto, onError, o
     flush();
   }
   async function editSheet(div) {
-    const sh = onSheet && await onSheet(cleanSheet(div.getAttribute('data-sheet')));
-    if (!sh) return;
-    if (sh === 'remove') div.remove();
-    else { div.setAttribute('data-sheet', JSON.stringify(sh)); div.replaceChildren(); hydrate(); }
+    const [sh, el] = await over(div, 'data-sheet', () => onSheet && onSheet(cleanSheet(div.getAttribute('data-sheet'))));
+    if (!sh || !el) return;
+    if (sh === 'remove') el.remove();
+    else { el.setAttribute('data-sheet', JSON.stringify(sh)); el.replaceChildren(); hydrate(); }
     changed(); flush();
   }
   async function addLink2() {
@@ -373,10 +391,10 @@ export function createEditor(host, { onChange, resolveFile, addPhoto, onError, o
     flush();
   }
   async function editLink(div) {
-    const l = onLink && await onLink(linkInfo(div));
-    if (!l) return;
-    if (l === 'remove') div.remove();
-    else { writeLink(div, l); div.replaceChildren(); hydrate(); }
+    const [l, el] = await over(div, 'data-weblink', () => onLink && onLink(linkInfo(div)));
+    if (!l || !el) return;
+    if (l === 'remove') el.remove();
+    else { writeLink(el, l); el.replaceChildren(); hydrate(); }
     changed(); flush();
   }
 
@@ -421,7 +439,19 @@ export function createEditor(host, { onChange, resolveFile, addPhoto, onError, o
     if (drawEl && body.contains(drawEl)) { e.preventDefault(); editDrawing(drawEl); return; }
     // A spreadsheet: open it to change it.
     const sheetEl = e.target.closest('div[data-sheet]');
-    if (sheetEl && body.contains(sheetEl)) { e.preventDefault(); editSheet(sheetEl); return; }
+    if (sheetEl && body.contains(sheetEl)) {
+      e.preventDefault();
+      // (0.10.0) a link in a cell opens; a tick box ticks, right here
+      const cellLink = e.target.closest('a[data-cell-link]');
+      if (cellLink) { window.open(cellLink.href, '_blank', 'noopener,noreferrer'); return; }
+      const tick = e.target.closest('[data-tick-r]');
+      if (tick) {
+        const sh = cleanSheet(sheetEl.getAttribute('data-sheet'));
+        if (sh) { toggleTick(sh, +tick.dataset.tickR, +tick.dataset.tickC); sheetEl.setAttribute('data-sheet', JSON.stringify(sh)); sheetEl.replaceChildren(); hydrate(); changed(); flush(); }
+        return;
+      }
+      editSheet(sheetEl); return;
+    }
     // A file: open it, save a copy, or take it out. A link: open it, change it, or take it out.
     const docEl = e.target.closest('div[data-doc]');
     if (docEl && body.contains(docEl)) {
@@ -549,6 +579,16 @@ export function createEditor(host, { onChange, resolveFile, addPhoto, onError, o
     getHTML,
     flush,
     get pending() { return !!timer; },
+    get busy() { return busy > 0; },
+    // (0.10.0) Spreadsheets drawn again, for results that come from other posts (only redrawn if
+    // they've changed).
+    refreshSheets() {
+      for (const el of body.querySelectorAll('div[data-sheet]')) {
+        if (!el.firstChild) continue;
+        const html = sheetTableHTML(el.getAttribute('data-sheet'), { maxRows: 40 }) + '<span class="dedit">Edit spreadsheet</span>';
+        if (el.innerHTML !== html) el.innerHTML = html;
+      }
+    },
     focus() { body.focus(); },
     get element() { return body; },
   };

@@ -11,7 +11,7 @@ import { parseYouTube, parseTime, fmtTime, thumbUrl, watchUrl, iframeHTML, range
 import { openDrawing } from './draw.js';
 import { addExample, EXAMPLE_TITLE, EXAMPLE_REC_CARDS, exampleRecording } from './example.js';
 import { createGestures } from './gestures.js';
-import { openSheet, sheetRows, cleanSheet } from './sheet.js';
+import { openSheet, sheetRows, cleanSheet, setSheetSource } from './sheet.js';
 import { linkService } from './attach.js';
 import * as ex from './export.js';
 import * as theme from './theme.js';
@@ -21,7 +21,7 @@ import { createTimeline } from './timeline.js';
 import * as remind from './remind.js';
 import { widgetScript } from './widget.js';
 
-const VERSION = '0.9.9';
+const VERSION = '0.10.0';
 const $ = (sel, el = document) => el.querySelector(sel);
 const TYPE_NAMES = { task: 'To-do', note: 'Note', project: 'Project', section: 'Section' };
 const SMART = [
@@ -368,6 +368,40 @@ function render() {
   renderDetail();
   gest.restore();
 }
+
+// (0.10.0) A spreadsheet can use cells from another post's spreadsheet ('Things to buy'!C8): how it
+// finds them. A post's first spreadsheet; by id ('@id', as saved) or by title (as you type it).
+const sheetCache = new Map();
+function firstSheet(body) {
+  if (!body || !body.includes('data-sheet')) return null;
+  if (sheetCache.has(body)) return sheetCache.get(body);
+  const t = document.createElement('template');
+  t.innerHTML = body;
+  const el = t.content.querySelector('div[data-sheet]');
+  const sh = el ? cleanSheet(el.getAttribute('data-sheet')) : null;
+  if (sheetCache.size > 200) sheetCache.clear();
+  sheetCache.set(body, sh);
+  return sh;
+}
+setSheetSource({
+  get(key) {
+    if (!I) return null;
+    let r;
+    if (key.startsWith('@')) r = I.byId.get(key.slice(1));
+    else {
+      const k = key.trim().toLowerCase();
+      r = [...I.byId.values()].filter(x => !x.data.trashed && (x.data.title || '').trim().toLowerCase() === k && firstSheet(x.data.body)).sort((a, b) => (b.data.updated || '').localeCompare(a.data.updated || ''))[0];
+    }
+    const sheet = r && firstSheet(r.data.body);
+    return sheet ? { id: r.id, title: (r.data.title || '').trim(), sheet } : null;
+  },
+  list() {
+    if (!I) return [];
+    return [...I.byId.values()].filter(x => !x.data.trashed && (x.data.title || '').trim() && firstSheet(x.data.body))
+      .sort((a, b) => (b.data.updated || '').localeCompare(a.data.updated || ''))
+      .map(x => { const p = I.project(x); return { id: x.id, title: x.data.title.trim(), where: p && p.id !== x.id ? titleOf(p) : '' }; });
+  },
+});
 
 // (0.9.9) A project can have its own theme (data.theme): colours, text and board look, while you're in
 // it; sub-projects take their nearest project's. Everywhere else keeps yours.
@@ -1136,7 +1170,7 @@ function buildDetail(host, r) {
     onClip: c => clipModal(c),
     onDraw: dr => openDrawing({ drawing: dr, title: (I.byId.get(r.id) && titleOf(I.byId.get(r.id))) || 'Drawing' }),
     videoInfo: id => store.videoInfo(id),
-    onSheet: sh => openSheet({ sheet: sh, title: (I.byId.get(r.id) && titleOf(I.byId.get(r.id))) || 'Spreadsheet', saveFile: deliver }),
+    onSheet: (sh, extra) => openSheet({ sheet: sh, title: (I.byId.get(r.id) && titleOf(I.byId.get(r.id))) || 'Spreadsheet', saveFile: deliver, checklist: extra?.checklist, selfId: r.id }),
     onLink: l => linkModal(l),
     addDoc: file => addDocWithPreview(file),
     openDoc: d => openDoc(d),
@@ -1249,7 +1283,10 @@ function updateDetail(r) {
       </div>`; }).join('') : '<p class="hint">Tie this to anything else in Brain Tree, here or by dragging from a card on a board.</p>'}`;
 
   // Body: only replace it from outside (another device) when you're not typing in it.
-  if (!editor.element.contains(document.activeElement) && !editor.pending && editor.getHTML() !== (d.body || '')) editor.setHTML(d.body || '');
+  // (0.10.0) …and not while a spreadsheet, drawing, clip or link is open over it (its change would
+  // go to the old copy). Spreadsheets that use other posts' cells show their latest results.
+  if (!editor.busy && !editor.element.contains(document.activeElement) && !editor.pending && editor.getHTML() !== (d.body || '')) editor.setHTML(d.body || '');
+  else if (!editor.busy) editor.refreshSheets();
 
   // What's inside: projects and sections show it above their notes; other items below.
   const kids = (I.kids.get(r.id) || []);
@@ -2602,7 +2639,7 @@ function noteLines(body) {
   const txt = el => el.textContent.replace(/\s+/g, ' ').trim();
   for (const el of doc.body.children) {
     const tag = el.tagName;
-    if (el.matches('div[data-sheet]')) { const sh = cleanSheet(el.getAttribute('data-sheet')); if (sh) out.push({ t: 'rows', rows: sheetRows(sh), head: !!sh.h }); }
+    if (el.matches('div[data-sheet]')) { const sh = cleanSheet(el.getAttribute('data-sheet')); if (sh) out.push({ t: 'rows', rows: sheetRows(sh, { pretty: true }), head: !!sh.h }); }
     else if (el.matches('div[data-yt]')) out.push({ t: 'p', text: `YouTube: ${el.getAttribute('data-title') || 'clip'} (youtu.be/${el.getAttribute('data-yt')})` });
     else if (el.matches('div[data-draw]')) out.push({ t: 'p', text: '(a drawing)' });
     else if (el.matches('div[data-doc]')) out.push({ t: 'p', text: `File: ${el.getAttribute('data-name') || 'file'}` });

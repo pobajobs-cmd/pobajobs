@@ -889,7 +889,7 @@ export function createBoard(host, api) {
     const pic = !media ? ''
       : media.kind === 'photo' ? `<img class="polaroid" data-thumb="${media.id}" alt="">`
       : media.kind === 'clip' ? `<div class="pclip">${clipFaceHTML(media.clip, { big: true })}</div>`
-      : media.kind === 'sheet' ? `<div class="psheet">${sheetTableHTML(media.sheet, { maxRows: 10, maxCols: 6 })}</div>`
+      : media.kind === 'sheet' ? `<div class="psheet">${sheetTableHTML(media.sheet, { maxRows: 10, maxCols: 6, links: false })}</div>`
       : media.kind === 'doc' ? docPicHTML(media.doc)
       : media.kind === 'link' ? `<div class="ptile" data-linkopen title="Open the link">${linkTileHTML(media.link)}</div>`
       : `<div class="pdraw">${drawingSVG(media.d)}</div>`;
