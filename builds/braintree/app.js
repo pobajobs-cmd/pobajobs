@@ -11,7 +11,7 @@ import { parseYouTube, parseTime, fmtTime, thumbUrl, watchUrl, iframeHTML, range
 import { openDrawing } from './draw.js';
 import { addExample, EXAMPLE_TITLE, EXAMPLE_REC_CARDS, exampleRecording } from './example.js';
 import { createGestures } from './gestures.js';
-import { openSheet, sheetRows, cleanSheet, setSheetSource } from './sheet.js';
+import { openSheet, sheetRows, cleanSheet, setSheetSource, followMoves } from './sheet.js';
 import { linkService } from './attach.js';
 import * as ex from './export.js';
 import * as theme from './theme.js';
@@ -21,7 +21,7 @@ import { createTimeline } from './timeline.js';
 import * as remind from './remind.js';
 import { widgetScript } from './widget.js';
 
-const VERSION = '0.10.0';
+const VERSION = '0.11.0';
 const $ = (sel, el = document) => el.querySelector(sel);
 const TYPE_NAMES = { task: 'To-do', note: 'Note', project: 'Project', section: 'Section' };
 const SMART = [
@@ -402,6 +402,22 @@ setSheetSource({
       .map(x => { const p = I.project(x); return { id: x.id, title: x.data.title.trim(), where: p && p.id !== x.id ? titleOf(p) : '' }; });
   },
 });
+
+// (0.11.0) Rows or columns put into (or taken out of) a post's spreadsheet: other posts' formulas
+// that use its cells follow them, so 'Things to buy'!C8 stays on the total when an item goes in.
+async function followSheetMoves(id, moves) {
+  for (const x of [...I.byId.values()]) {
+    if (x.id === id || !(x.data.body || '').includes('@' + id)) continue;
+    const t = document.createElement('template');
+    t.innerHTML = x.data.body;
+    let changed = false;
+    for (const el of t.content.querySelectorAll('div[data-sheet]')) {
+      const sh = cleanSheet(el.getAttribute('data-sheet'));
+      if (sh && followMoves(sh, id, moves)) { el.setAttribute('data-sheet', JSON.stringify(sh)); changed = true; }
+    }
+    if (changed) await store.update(x.id, { body: t.innerHTML });
+  }
+}
 
 // (0.9.9) A project can have its own theme (data.theme): colours, text and board look, while you're in
 // it; sub-projects take their nearest project's. Everywhere else keeps yours.
@@ -1170,7 +1186,11 @@ function buildDetail(host, r) {
     onClip: c => clipModal(c),
     onDraw: dr => openDrawing({ drawing: dr, title: (I.byId.get(r.id) && titleOf(I.byId.get(r.id))) || 'Drawing' }),
     videoInfo: id => store.videoInfo(id),
-    onSheet: (sh, extra) => openSheet({ sheet: sh, title: (I.byId.get(r.id) && titleOf(I.byId.get(r.id))) || 'Spreadsheet', saveFile: deliver, checklist: extra?.checklist, selfId: r.id }),
+    onSheet: (sh, extra) => {
+      // Only a post's first spreadsheet can be used by others, so only its moves need following.
+      const first = sh && JSON.stringify(cleanSheet(sh)) === JSON.stringify(firstSheet(I.byId.get(r.id)?.data.body));
+      return openSheet({ sheet: sh, title: (I.byId.get(r.id) && titleOf(I.byId.get(r.id))) || 'Spreadsheet', saveFile: deliver, checklist: extra?.checklist, selfId: r.id, onMoves: first ? moves => setTimeout(() => followSheetMoves(r.id, moves), 0) : null });
+    },
     onLink: l => linkModal(l),
     addDoc: file => addDocWithPreview(file),
     openDoc: d => openDoc(d),

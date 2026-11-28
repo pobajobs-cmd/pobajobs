@@ -1307,6 +1307,18 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
 #sheetpad .splist button { display: grid; text-align: left; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-weight: 600; }
 #sheetpad .splist button small { color: var(--soft); font-weight: 400; font-size: 0.8rem; }
 #sheetpad .spgridwrap { overflow: auto; }
+/* (0.11.0) Formula help as you type, and the list of functions */
+#sheetpad .sfxhint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 0.3rem 0.8rem; border-bottom: 1px solid var(--line); background: var(--card); color: var(--soft); font-size: 0.8rem; }
+#sheetpad .sfxhint[hidden] { display: none; }
+#sheetpad .sfxhint code { font-family: var(--mono, monospace); color: var(--ink); overflow-wrap: anywhere; }
+#sheetpad .sfxhint em { font-style: normal; font-weight: 700; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+#sheetpad .sfxhint button { padding: 0.25rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 0.8rem; font-weight: 600; font-family: var(--mono, monospace); }
+#sheetpad .spfind { display: block; width: 100%; box-sizing: border-box; margin-bottom: 0.6rem; padding: 0.55rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 16px; }
+#sheetpad .spfns { display: grid; gap: 6px; }
+#sheetpad .spfns h4 { margin: 0.7rem 0 0; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--soft); }
+#sheetpad .spfns button { display: grid; gap: 2px; text-align: left; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+#sheetpad .spfns code { font-family: var(--mono, monospace); font-size: 0.84rem; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+#sheetpad .spfns small { color: var(--soft); font-size: 0.8rem; }
 #sheetpad .spgrid td button { display: block; width: 100%; min-width: 5.5rem; padding: 0.4rem 0.5rem; text-align: left; font-size: 0.95rem; white-space: nowrap; }
 #sheetpad .spgrid td button.n { text-align: right; }
 #sheetpad .spgrid td button:hover, #sheetpad .spgrid td button:focus { background: var(--accent-bg); color: var(--accent-ink); }
