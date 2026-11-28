@@ -21,7 +21,7 @@ import { createTimeline } from './timeline.js';
 import * as remind from './remind.js';
 import { widgetScript } from './widget.js';
 
-const VERSION = '0.9.8';
+const VERSION = '0.9.9';
 const $ = (sel, el = document) => el.querySelector(sel);
 const TYPE_NAMES = { task: 'To-do', note: 'Note', project: 'Project', section: 'Section' };
 const SMART = [
@@ -350,7 +350,11 @@ function render() {
   const onBoard = route.view === 'board' && !search;
   const onTimeline = route.view === 'timeline' && !search;   // (0.9.0)
   document.body.dataset.view = onBoard ? 'board' : onTimeline ? 'timeline' : 'lists';
-  theme.showBoardLook(theme.current(store), onBoard ? boardLook(route.board) : null);   // (0.9.4)
+  // (0.9.9) a project's own theme while you're in it (its list, its board, anything inside it)
+  const ctxId = route.project || (onBoard ? route.board : null) || (route.item ? I.project(I.byId.get(route.item) || { data: {} })?.id : null);
+  const own = projectTheme(ctxId), eff = own ? themedPrefs(own) : theme.current(store);
+  if (own !== appliedTheme) { theme.apply(eff); appliedTheme = own; }
+  theme.showBoardLook(eff, onBoard ? boardLook(route.board) : null);   // (0.9.4)
   document.body.toggleAttribute('data-drawer', (onBoard || onTimeline) && !!route.item);
   document.body.dataset.pane = route.item ? 'detail' : (route.view || route.project || searching()) ? 'list' : 'nav';
   renderNav();
@@ -363,6 +367,39 @@ function render() {
   } else renderList();
   renderDetail();
   gest.restore();
+}
+
+// (0.9.9) A project can have its own theme (data.theme): colours, text and board look, while you're in
+// it; sub-projects take their nearest project's. Everywhere else keeps yours.
+let appliedTheme = null;
+function projectTheme(id) {
+  const p = id && I?.byId.get(id);
+  if (!p) return null;
+  for (const r of [p, ...I.ancestors(p).reverse()]) if (r.data.theme && theme.THEMES.some(t => t.id === r.data.theme)) return r.data.theme;
+  return null;
+}
+function themedPrefs(tid) {
+  const cur = theme.current(store), th = theme.THEMES.find(t => t.id === tid);
+  return { ...cur, theme: tid, accent: null, string: null, look: th?.look || cur.look, font: th?.font || cur.font };
+}
+function projectThemeSheet(id) {
+  const r = I.byId.get(id);
+  if (!r) return;
+  const cur = r.data.theme || '', dark = document.documentElement.dataset.mode === 'dark';
+  modal(`
+    <div class="sethead"><button type="button" class="setdone" data-close>Done</button><h2>Project theme</h2></div>
+    <p class="hint">“${esc(titleOf(r))}” in a theme of its own: its list, board and everything in it (and its sub-projects). The rest of Brain Tree keeps yours.</p>
+    <div class="settings"><button class="setbtn ${cur ? '' : 'on'}" data-ptheme="">Same as everywhere else</button>
+    <div class="themepick">${theme.THEMES.map(t => `<button data-ptheme="${t.id}" class="${cur === t.id ? 'on' : ''}" style="--a:${(dark ? t.dark : t.light).accent};--b:${(dark ? t.dark : t.light).bg};--c:${(dark ? t.dark : t.light).card};--s:${(dark ? t.dark : t.light).string}"><i><b></b><u></u></i><span>${t.name}</span></button>`).join('')}</div></div>`, el => {
+    el.addEventListener('click', async e => {
+      const b = e.target.closest('[data-ptheme]');
+      if (!b) return;
+      const was = r.data.theme;
+      await store.update(id, { theme: b.dataset.ptheme || undefined });
+      closeModal();
+      toast(b.dataset.ptheme ? `“${titleOf(r)}” now has the ${theme.THEMES.find(t => t.id === b.dataset.ptheme).name} theme.` : 'Back to your usual theme.', 'Undo', () => store.update(id, { theme: was }));
+    });
+  });
 }
 
 // (0.9.4) A project's board can have its own look (an iceberg chart, say).
@@ -452,7 +489,7 @@ const boardApi = {
   toast: (...a) => toast(...a),
   newItem: (type, parent, extra) => newItem(type, parent ?? null, extra),
   placePicker: (key, exclude, onPick) => pickItem({ title: 'Bring onto this board', exclude: new Set(exclude), only: r => r.data.type !== 'section', onPick }),
-  style: () => theme.realLook(boardLook(route.board) || theme.current(store).look),   // (0.9.4: a board's own look, else yours; 0.9.5: Seasons is this month's)
+  style: () => theme.realLook(boardLook(route.board) || (projectTheme(route.board) ? themedPrefs(projectTheme(route.board)).look : theme.current(store).look)),   // (0.9.4: a board's own look, else yours; 0.9.5: Seasons is this month's)
   recLook: () => (theme.current(store).theme === 'casefile' ? 'crime' : 'none'),   // (0.9.5) a new recording's look
   tidyMove: () => theme.current(store).tidyMove === 'move',
   ownWire: () => !!theme.current(store).string,   // your own string colour (instead of the look's)
@@ -1653,7 +1690,7 @@ function itemMenu(id) {
   if (type === 'project') items.push(mi('board', ICON.board, 'Open its board'), mi('add', ICON.plus, 'Add a to-do to it'), mi('done', ICON.check, d.done ? 'Reopen project' : 'Finish project'));
   if (type === 'project') items.push(...(d.lock ? [mi('locknow', ICON.lock, 'Lock it now'), mi('lockset', ICON.lock, 'Change its password…'), mi('unlockall', ICON.unlock, 'Take the lock off')] : [mi('lockset', ICON.lock, 'Lock with a password…')]));
   if (type === 'project' || type === 'section') items.push(mi('export', ICON.share, 'Print or export…'));
-  if (type === 'project') items.push(mi('share', ICON.link, d.share ? 'Read-only link…' : 'Share a read-only link…'), mi('blook', ICON.board, d.look && theme.LOOKS[d.look] ? `Board look: ${theme.LOOKS[d.look].name}…` : 'Board look…'));
+  if (type === 'project') items.push(mi('share', ICON.link, d.share ? 'Read-only link…' : 'Share a read-only link…'), mi('blook', ICON.board, d.look && theme.LOOKS[d.look] ? `Board look: ${theme.LOOKS[d.look].name}…` : 'Board look…'), mi('ptheme', ICON.gear, d.theme ? `Project theme: ${theme.THEMES.find(t => t.id === d.theme)?.name || d.theme}…` : 'Project theme…'));
   if (type === 'project') items.push(mi('fromtpl', ICON.copy, d.template ? 'Start a project from this template…' : 'Start a new project like this…'), mi('tpl', ICON.tpl, d.template ? 'Stop it being a template' : 'Make it a template'));
   if (type !== 'section') items.push(mi('pin', ICON.pin, d.pinned ? 'Unpin' : `Pin to ${pinWhere(r)}`));
   if (canTop(r)) items.push(mi('top', ICON.top, 'Move to the top'));
@@ -1689,6 +1726,7 @@ function itemMenu(id) {
       else if (m === 'unlockall') removeLock(id);
       else if (m === 'share') shareSheet(id);
       else if (m === 'blook') boardLookSheet(id);
+      else if (m === 'ptheme') projectThemeSheet(id);
       else if (m === 'fromtpl') fromTemplateSheet(id);
       else if (m === 'tpl') { await store.update(id, { template: d.template ? undefined : true }); toast(d.template ? 'Not a template now: it’s back in Today and the timeline.' : 'Made a template: it’s under Templates in the sidebar, and stays out of Today and the timeline.', 'Undo', () => store.update(id, { template: d.template })); }
       else if (m === 'export') exportSheet({ project: type === 'project' ? id : I.project(r)?.id, section: type === 'section' ? id : null });
@@ -3084,7 +3122,7 @@ if (['127.0.0.1', 'localhost'].includes(location.hostname)) window.btApp = { get
   theme.apply(theme.current(store));
   theme.watch(() => theme.current(store));
   store.onChange(ids => {
-    if (ids && ids.includes(theme.PREF_ID)) theme.apply(theme.current(store));
+    if (ids && ids.includes(theme.PREF_ID)) { theme.apply(theme.current(store)); appliedTheme = null; }
     if (!migrating && store.all().some(r => !r.deleted && r.data.type === 'project' && r.data.parent && r.data.cork?.[r.data.parent]?.w)) migrate();
     queueRender();
   });
