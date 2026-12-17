@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome Mix No. 11 – Fried Chicken Seasoning | pobajobs</title>
+<meta name="description" content="How to use your jar of Awesome Mix No. 11: how much flour to add, the cornflour option, how to fry the chicken, and the full ingredient and allergen list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07060f; --panel:#120f22; --panel-2:#1a1530; --line:#2c2448;
+    --text:#ece8ff; --muted:#a49cc4;
+    --pink:#ff2e88; --cyan:#29e6ff; --orange:#ff8a1f; --gold:#ffd23f;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--text); font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(255,46,136,.22), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(41,230,255,.14), transparent 60%),
+      radial-gradient(800px 500px at 50% 110%, rgba(255,138,31,.14), transparent 60%),
+      var(--bg);
+    min-height:100vh;
+  }
+  /* starfield + grain */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.55;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 68% 8%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 82% 42%, #cfe 50%, transparent 51%),
+      radial-gradient(1px 1px at 32% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 91% 78%, #fde 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 88%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 52% 32%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 44% 92%, #fff 50%, transparent 51%);
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.08; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative; z-index:1; max-width:860px; margin:0 auto; padding:24px 18px 64px}
+  a{color:var(--cyan)}
+  .topbar{display:flex; justify-content:space-between; align-items:center; font-size:14px; color:var(--muted); margin-bottom:28px}
+  .topbar a{color:var(--muted); text-decoration:none}
+  .topbar a:hover{color:var(--text)}
+  .brand{font-family:Anton,Impact,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--text)}
+
+  header.hero{padding:8px 0 22px}
+  .tape{
+    display:inline-flex; gap:8px; align-items:center; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:#120f22; background:linear-gradient(90deg,var(--orange),var(--gold)); padding:5px 12px; border-radius:4px; transform:rotate(-1.5deg);
+    box-shadow:0 0 0 2px #120f22, 0 0 0 4px rgba(255,210,63,.35);
+  }
+  h1{
+    font-family:Anton,Impact,sans-serif; font-weight:400; text-transform:uppercase; line-height:.95; letter-spacing:.01em;
+    font-size:clamp(46px,11vw,92px); margin:18px 0 10px;
+    background:linear-gradient(90deg,var(--pink),var(--orange) 55%,var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 18px rgba(255,46,136,.35));
+  }
+  .lede{font-size:18px; color:var(--muted); max-width:620px; margin:0}
+  .lede strong{color:var(--text)}
+
+  h2{
+    font-family:Anton,Impact,sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.04em;
+    font-size:28px; margin:0 0 4px; color:var(--text);
+  }
+  .kicker{font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--cyan); margin:0 0 6px}
+  section{margin-top:22px}
+  .card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 20px; box-shadow:0 10px 40px rgba(0,0,0,.35);
+  }
+  .card.glow{border-color:rgba(41,230,255,.35); box-shadow:0 0 0 1px rgba(41,230,255,.15), 0 0 40px rgba(41,230,255,.12), 0 10px 40px rgba(0,0,0,.35)}
+  p{margin:.4em 0 .8em}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+
+  /* calculator */
+  .calc{display:grid; gap:18px}
+  .field label{display:block; font-weight:600; margin-bottom:6px}
+  .inputrow{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .num{
+    display:flex; align-items:center; background:#0b0918; border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  }
+  .num input{
+    width:110px; background:transparent; border:0; color:var(--text); font:600 22px Inter,sans-serif; padding:10px 12px; text-align:right;
+  }
+  .num input:focus{outline:none}
+  .num:focus-within{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(41,230,255,.2)}
+  .num span{padding:0 14px 0 2px; color:var(--muted); font-weight:600}
+  .chip{
+    background:transparent; color:var(--text); border:1px solid var(--line); border-radius:999px; padding:9px 14px; font:600 14px Inter,sans-serif; cursor:pointer;
+  }
+  .chip:hover{border-color:var(--pink)}
+  .toggle{display:flex; gap:12px; align-items:flex-start; cursor:pointer; user-select:none}
+  .toggle input{position:absolute; opacity:0; width:1px; height:1px}
+  .switch{flex:none; width:46px; height:26px; border-radius:999px; background:#2a2346; position:relative; transition:background .2s; margin-top:2px}
+  .switch::after{content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .2s}
+  .toggle input:checked + .switch{background:var(--pink)}
+  .toggle input:checked + .switch::after{transform:translateX(20px)}
+  .toggle input:focus-visible + .switch{outline:2px solid var(--cyan); outline-offset:2px}
+  .results{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px}
+  .stat{background:#0b0918; border:1px solid var(--line); border-radius:12px; padding:14px}
+  .stat .lbl{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:700}
+  .stat .val{font-family:Anton,Impact,sans-serif; font-size:34px; line-height:1.1; margin-top:4px}
+  .stat.pink .val{color:var(--pink)} .stat.cyan .val{color:var(--cyan)} .stat.gold .val{color:var(--gold)}
+  .hidden{display:none}
+
+  /* lists */
+  ul.kit{list-style:none; padding:0; margin:8px 0 0; display:grid; gap:8px}
+  ul.kit li{padding-left:22px; position:relative}
+  ul.kit li::before{content:""; position:absolute; left:4px; top:.62em; width:8px; height:8px; border-radius:2px; background:var(--orange); transform:rotate(45deg)}
+  ol.steps{list-style:none; counter-reset:s; padding:0; margin:10px 0 0; display:grid; gap:14px}
+  ol.steps li{counter-increment:s; display:grid; grid-template-columns:40px 1fr; gap:12px; align-items:start}
+  ol.steps li::before{
+    content:counter(s,decimal-leading-zero); font-family:Anton,Impact,sans-serif; font-size:22px; color:var(--bg);
+    background:linear-gradient(135deg,var(--cyan),var(--pink)); border-radius:10px; height:40px; display:grid; place-items:center;
+  }
+  ol.steps strong{display:block; font-size:17px}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:6px}
+  .mini{background:#0b0918; border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .mini h3{margin:0 0 4px; font-size:16px}
+  table.times{width:100%; border-collapse:collapse; margin-top:8px; font-size:15px}
+  table.times th, table.times td{text-align:left; padding:9px 8px; border-bottom:1px solid var(--line)}
+  table.times th{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .callout{border-left:3px solid var(--gold); background:rgba(255,210,63,.07); padding:12px 14px; border-radius:0 10px 10px 0; margin-top:12px}
+  .callout.warn{border-left-color:var(--pink); background:rgba(255,46,136,.08)}
+  .pill{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:999px; border:1px solid currentColor}
+  .pill.good{color:var(--cyan)} .pill.ok{color:var(--gold)} .pill.no{color:var(--pink)}
+  .allergen{font-weight:800; text-transform:uppercase; color:var(--gold)}
+  footer{margin-top:40px; text-align:center; color:var(--muted); font-size:14px}
+  footer .brand{display:block; font-size:20px; margin-bottom:4px}
+
+  @media print{
+    body{background:#fff; color:#000}
+    body::before, body::after, .calc .chip, .topbar{display:none}
+    .card{background:#fff; border:1px solid #bbb; box-shadow:none; break-inside:avoid}
+    h1{color:#000; background:none; -webkit-text-fill-color:#000; filter:none}
+    .lede, .muted, .stat .lbl{color:#333}
+    .stat, .mini{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a href="/" class="brand">pobajobs</a>
+    <span>Kitchen ops</span>
+  </div>
+
+  <header class="hero">
+    <span class="tape">Side B · Track 11</span>
+    <h1>Awesome Mix<br>No. 11</h1>
+    <p class="lede">You've got a jar of <strong>fried chicken seasoning with 11 herbs and spices</strong>. Think of it like squash: everything's already in the mix, you just top it up with flour. Here's how much flour, how to cook the chicken, and exactly what's in it.</p>
+  </header>
+
+  <!-- CALCULATOR -->
+  <section class="card glow" aria-labelledby="calc-h">
+    <p class="kicker">Mixing ratio</p>
+    <h2 id="calc-h">How much flour?</h2>
+    <p class="muted"><strong style="color:var(--text)">Short version:</strong> for every <strong style="color:var(--text)">100 g of mix</strong>, whisk in <strong style="color:var(--text)">180 g plain flour</strong>. Weigh your mix and enter it here to get the exact amounts.</p>
+
+    <div class="calc">
+      <div class="field">
+        <label for="blend">Seasoning</label>
+        <div class="inputrow">
+          <div class="num"><input id="blend" type="number" inputmode="decimal" min="0" step="1" value="100" aria-describedby="blend-help"><span>g</span></div>
+        </div>
+        <p id="blend-help" class="small muted" style="margin-top:6px">Pop the jar on the kitchen scales and take off the weight of the empty jar.</p>
+      </div>
+
+      <label class="toggle">
+        <input id="corn" type="checkbox">
+        <span class="switch" aria-hidden="true"></span>
+        <span><strong>Extra crunch: swap in some cornflour</strong><br><span class="small muted">Swaps a fifth of the flour for cornflour, which gives a lighter, crisper coating.</span></span>
+      </label>
+
+      <div class="results" aria-live="polite">
+        <div class="stat pink"><div class="lbl">Plain flour</div><div class="val" id="out-flour">180 g</div></div>
+        <div class="stat cyan hidden" id="corn-stat"><div class="lbl">Cornflour</div><div class="val" id="out-corn">0 g</div></div>
+        <div class="stat gold"><div class="lbl">Coats roughly</div><div class="val" id="out-chicken">1.1 kg</div></div>
+      </div>
+      <p class="small muted" style="margin:0">That's about 1.8 g of flour to every 1 g of seasoning. "Coats roughly" means chicken pieces with the skin on. If the dredge tastes too punchy for you, add more flour. It never needs extra salt.</p>
+    </div>
+  </section>
+
+  <!-- KIT -->
+  <section class="card" aria-labelledby="kit-h">
+    <p class="kicker">Loadout</p>
+    <h2 id="kit-h">What you'll need</h2>
+    <ul class="kit">
+      <li><strong>Awesome Mix No. 11</strong>, plus flour (and cornflour if you want it), using the amounts above</li>
+      <li><strong>Chicken pieces.</strong> The calculator says roughly how much your mix will coat. Thighs and drumsticks give the juiciest results, and wings work well too</li>
+      <li><strong>300 ml buttermilk and 1 egg</strong>, beaten together. No buttermilk? Use 300 ml milk with 1 tbsp lemon juice stirred in, and leave it 5 minutes</li>
+      <li><strong>Oil for frying,</strong> about 1–1.5 litres. See the oil section below</li>
+      <li><strong>A deep, heavy pan or a deep fryer,</strong> a wire rack and a probe thermometer. The thermometer matters most</li>
+    </ul>
+  </section>
+
+  <!-- METHOD -->
+  <section class="card" aria-labelledby="method-h">
+    <p class="kicker">Mission briefing</p>
+    <h2 id="method-h">How to cook it</h2>
+    <ol class="steps">
+      <li><div><strong>Soak</strong>Mix the buttermilk and egg in a bowl, add the chicken and turn to coat. Cover and chill for at least 1 hour, or up to 24 hours. A longer soak gives more tender chicken.</div></li>
+      <li><div><strong>Make the dredge</strong>Whisk the mix into the flour, plus the cornflour if you're using it, in a wide bowl or tray. Whisk until it's an even orange colour all through.</div></li>
+      <li><div><strong>Coat</strong>Lift each piece out of the soak and let the excess drip off. Press it firmly into the flour on every side. For the craggy, extra-crunchy version, dip it back in the soak and coat it a second time. Leave the pieces on a rack for 10–15 minutes so the coating sets and stays on in the oil.</div></li>
+      <li><div><strong>Heat the oil</strong>Fill the pan no more than a third full and heat the oil to <strong style="display:inline">170°C</strong>. A deep fryer set to 170°C also works.</div></li>
+      <li><div><strong>Fry</strong>Fry a few pieces at a time so the oil doesn't cool too much, and keep it between 160 and 170°C. Turn the pieces now and then until they're deep golden. The times are in the table below.</div></li>
+      <li><div><strong>Check it's cooked</strong>The thickest part, away from the bone, should read <strong style="display:inline">75°C</strong> and the juices should run clear. If a piece browns before it reaches temperature, finish it in the oven (see below).</div></li>
+      <li><div><strong>Rest</strong>Drain on a wire rack, not kitchen paper, so the underside stays crisp. Leave for 5 minutes, then eat.</div></li>
+    </ol>
+
+    <table class="times" aria-label="Frying times at 170°C">
+      <thead><tr><th>Cut</th><th>Approx. time at 170°C</th></tr></thead>
+      <tbody>
+        <tr><td>Drumsticks / bone-in thighs</td><td>12–15 min</td></tr>
+        <tr><td>Wings</td><td>8–10 min</td></tr>
+        <tr><td>Boneless thighs</td><td>6–8 min</td></tr>
+        <tr><td>Breast strips / mini fillets</td><td>4–6 min</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">These times are a guide. The thermometer reading is what tells you it's done.</p>
+
+    <div class="grid2">
+      <div class="mini">
+        <h3>Fry, then oven-finish</h3>
+        <p class="small muted" style="margin:0">This is the safest way to do big bone-in pieces. Fry them for 5–6 minutes until golden. Then put them on a rack over a tray and bake at 180°C (160°C fan) for 15–20 minutes, until they reach 75°C inside.</p>
+      </div>
+      <div class="mini">
+        <h3>Air fryer</h3>
+        <p class="small muted" style="margin:0">Coat the pieces as above, rest them, then spray all over with oil so no dry flour is showing. Cook at 190°C for 20–25 minutes for bone-in pieces, or 12–15 minutes for boneless, turning halfway. Cook to 75°C inside.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OIL -->
+  <section class="card" aria-labelledby="oil-h">
+    <p class="kicker">Fuel</p>
+    <h2 id="oil-h">Which oil?</h2>
+    <div class="grid2">
+      <div class="mini">
+        <span class="pill good">Our pick</span>
+        <h3 style="margin-top:8px">Groundnut (peanut) oil</h3>
+        <p class="small muted" style="margin:0">It's the classic choice for fried chicken. It copes well with high heat, tastes of almost nothing and gives a really crisp finish. Anyone eating with you who has a <strong style="color:var(--text)">peanut allergy</strong> should be asked first. If in doubt, use one of the oils below.</p>
+      </div>
+      <div class="mini">
+        <span class="pill ok">Also great</span>
+        <h3 style="margin-top:8px">Rapeseed, vegetable or sunflower</h3>
+        <p class="small muted" style="margin:0">They're cheaper and easier to find, and the results are nearly as good. Ordinary vegetable oil is perfectly fine for this.</p>
+      </div>
+      <div class="mini">
+        <span class="pill no">Skip</span>
+        <h3 style="margin-top:8px">Olive oil, butter, coconut</h3>
+        <p class="small muted" style="margin:0">They either burn or smoke at frying temperature, or they add flavours that clash with the seasoning.</p>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:12px">Once the oil has cooled, strain it and you can reuse it a couple of times. Never pour it down the sink: bottle it and bin it, or take it to a recycling point.</p>
+  </section>
+
+  <!-- SAFETY -->
+  <section class="card" aria-labelledby="safe-h">
+    <p class="kicker">Safety protocols</p>
+    <h2 id="safe-h">Don't skip this bit</h2>
+    <div class="callout warn">
+      <strong>Hot oil:</strong> never leave it unattended, and keep children and pets well away. If the oil starts smoking, turn off the heat. If it catches fire, turn off the heat and smother it with a fire blanket or a damp tea towel. <strong>Never use water.</strong> Lower food in gently, away from you.
+    </div>
+    <div class="callout">
+      <strong>Raw chicken:</strong> don't wash it, because that only splashes bacteria around. Use a separate board, wash your hands after handling it, and <strong>bin any leftover flour and soak</strong> that has touched raw chicken.
+    </div>
+  </section>
+
+  <!-- INGREDIENTS -->
+  <section class="card" aria-labelledby="ing-h">
+    <p class="kicker">Ship's manifest</p>
+    <h2 id="ing-h">What's in the jar</h2>
+    <p>Garlic salt (salt, garlic), paprika, white pepper, celery salt (salt, <span class="allergen">celery</span> seed), salt, flavour enhancer (monosodium glutamate), black pepper, <span class="allergen">mustard</span> powder, ground ginger, thyme, basil, oregano, anti-caking agents (calcium silicate, silicon dioxide).</p>
+    <p><strong>Allergens:</strong> contains <span class="allergen">celery</span> and <span class="allergen">mustard</span>. It was made in a home kitchen, so it may contain traces of other allergens.</p>
+    <p class="small muted">It contains MSG and is quite salty. Keep it airtight, somewhere cool and dark, and use it within 6 months of the date on the jar for the best flavour.</p>
+  </section>
+
+  <footer>
+    <span class="brand">pobajobs</span>
+    Homemade, mixed by hand and gifted with love. The Colonel declined to comment.<br>
+    <a href="/">Back to pobajobs.co.uk</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var FLOUR_PER_G = 1.8;            // 1 g mix : 1.8 g flour
+  var CORN_SHARE = 0.2;             // cornflour replaces 20% of the flour
+  var CHICKEN_KG_PER_G_FLOUR = 1.5 / 250; // ~250 g dredge flour coats ~1.5 kg pieces
+
+  var blend = document.getElementById('blend');
+  var corn = document.getElementById('corn');
+  var outFlour = document.getElementById('out-flour');
+  var outCorn = document.getElementById('out-corn');
+  var cornStat = document.getElementById('corn-stat');
+  var outChicken = document.getElementById('out-chicken');
+
+  function round5(n){ return Math.round(n / 5) * 5; }
+
+  function update(){
+    var g = parseFloat(blend.value);
+    if (!isFinite(g) || g < 0) g = 0;
+    var total = g * FLOUR_PER_G;
+    var cornG = corn.checked ? round5(total * CORN_SHARE) : 0;
+    var flourG = round5(total) - cornG;
+    outFlour.textContent = flourG + ' g';
+    outCorn.textContent = cornG + ' g';
+    cornStat.classList.toggle('hidden', !corn.checked);
+    var kg = total * CHICKEN_KG_PER_G_FLOUR;
+    outChicken.textContent = (kg < 1 ? Math.round(kg * 1000 / 50) * 50 + ' g' : (Math.round(kg * 10) / 10) + ' kg');
+  }
+
+  blend.addEventListener('input', update);
+  corn.addEventListener('change', update);
+  update();
+})();
+</script>
+</body>
+</html>
