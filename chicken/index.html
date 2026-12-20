@@ -164,7 +164,7 @@
   <section class="card glow" aria-labelledby="calc-h">
     <p class="kicker">Mixing ratio</p>
     <h2 id="calc-h">How much flour?</h2>
-    <p class="muted"><strong style="color:var(--text)">Short version:</strong> for every <strong style="color:var(--text)">100 g of mix</strong>, whisk in <strong style="color:var(--text)">180 g plain flour</strong>. Weigh your mix and enter it here to get the exact amounts.</p>
+    <p class="muted"><strong style="color:var(--text)">Short version:</strong> for every <strong style="color:var(--text)">100 g of mix</strong>, whisk in <strong style="color:var(--text)">360 g plain flour</strong>. Weigh your mix and enter it here to get the exact amounts.</p>
 
     <div class="calc">
       <div class="field">
@@ -182,11 +182,11 @@
       </label>
 
       <div class="results" aria-live="polite">
-        <div class="stat pink"><div class="lbl">Plain flour</div><div class="val" id="out-flour">180 g</div></div>
+        <div class="stat pink"><div class="lbl">Plain flour</div><div class="val" id="out-flour">360 g</div></div>
         <div class="stat cyan hidden" id="corn-stat"><div class="lbl">Cornflour</div><div class="val" id="out-corn">0 g</div></div>
-        <div class="stat gold"><div class="lbl">Coats roughly</div><div class="val" id="out-chicken">1.1 kg</div></div>
+        <div class="stat gold"><div class="lbl">Coats roughly</div><div class="val" id="out-chicken">2.2 kg</div></div>
       </div>
-      <p class="small muted" style="margin:0">That's about 1.8 g of flour to every 1 g of seasoning. "Coats roughly" means chicken pieces with the skin on. If the dredge tastes too punchy for you, add more flour. It never needs extra salt.</p>
+      <p class="small muted" style="margin:0">That's about 3.6 g of flour to every 1 g of seasoning, or roughly 1 part mix to 3½ parts flour. "Coats roughly" means chicken pieces with the skin on. If the dredge tastes too punchy for you, add more flour. It never needs extra salt.</p>
     </div>
   </section>
 
@@ -294,7 +294,7 @@
 
 <script>
 (function(){
-  var FLOUR_PER_G = 1.8;            // 1 g mix : 1.8 g flour
+  var FLOUR_PER_G = 3.6;            // 1 g mix : 3.6 g flour
   var CORN_SHARE = 0.2;             // cornflour replaces 20% of the flour
   var CHICKEN_KG_PER_G_FLOUR = 1.5 / 250; // ~250 g dredge flour coats ~1.5 kg pieces
 
